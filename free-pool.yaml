@@ -31,50 +31,38 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  port: 443
-  server: 135.126.21.107
-  skip-cert-verify: true
-  sni: de2-balance.rezproffx.ru
-  tls: false
-  type: hysteria2
-  name: 01-hysteria2-2433k
-- type: anytls
-  server: a54ge.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
+- type: hysteria2
+  server: uk-tube-01.stre4m.net
+  port: 13337
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   tls: true
-  servername: docs.microsoft.com
-  sni: docs.microsoft.com
+  servername: mother-earth.fyi
+  sni: mother-earth.fyi
   skip-cert-verify: true
-  client-fingerprint: chrome
-  name: 02-anytls-2774k
-- type: anytls
-  server: 5641sdds.df6h451rh.xin
+  name: 01-hysteria2-2829k
+- type: vless
+  network: grpc
+  server: 201.51.12.98
   port: 443
-  password: 0324fbc29561
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+  servername: vps3.nemnogogo.com
   tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
+  udp: true
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: mobile.api.Event
+  name: 02-vless-2536k
+- port: 443
+  server: 172.64.69.89
   skip-cert-verify: true
-  client-fingerprint: chrome
-  name: 03-anytls-1736k
-- server: waic.pro.main.sys-metric-report.com
-  port: 28014
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
-  name: 04-ss-1881k
-- cipher: chacha20-ietf-poly1305
-  password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
-  port: 28014
-  server: 143.20.71.68
-  type: ss
-  name: 05-ss-1698k
+  tls: true
+  type: http
+  udp: true
+  name: 03-http-1622k
 - type: hysteria
-  server: 62.210.124.132
-  port: 24667
+  server: 137.175.82.41
+  port: 20022
   password: dongtaiwang.com
   tls: true
   servername: bing.com
@@ -85,17 +73,38 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-  name: 06-hysteria-1149k
+  name: 04-hysteria-1068k
+- type: hysteria
+  server: 137.175.82.42
+  port: 20022
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '20'
+  down: '20'
+  auth-str: dongtaiwang.com
+  name: 05-hysteria-882k
+- port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sni: 138.199.35.219
+  tls: true
+  type: http
+  name: 06-http-1260k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria2-2433k
-  - 02-anytls-2774k
-  - 03-anytls-1736k
-  - 04-ss-1881k
-  - 05-ss-1698k
-  - 06-hysteria-1149k
+  - 01-hysteria2-2829k
+  - 02-vless-2536k
+  - 03-http-1622k
+  - 04-hysteria-1068k
+  - 05-hysteria-882k
+  - 06-http-1260k
   - Fastest
   - Auto
   - LB
@@ -104,35 +113,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria2-2433k
-  - 02-anytls-2774k
-  - 03-anytls-1736k
-  - 04-ss-1881k
-  - 05-ss-1698k
-  - 06-hysteria-1149k
+  - 01-hysteria2-2829k
+  - 02-vless-2536k
+  - 03-http-1622k
+  - 04-hysteria-1068k
+  - 05-hysteria-882k
+  - 06-http-1260k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria2-2433k
-  - 02-anytls-2774k
-  - 03-anytls-1736k
-  - 04-ss-1881k
-  - 05-ss-1698k
-  - 06-hysteria-1149k
+  - 01-hysteria2-2829k
+  - 02-vless-2536k
+  - 03-http-1622k
+  - 04-hysteria-1068k
+  - 05-hysteria-882k
+  - 06-http-1260k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria2-2433k
-  - 02-anytls-2774k
-  - 03-anytls-1736k
-  - 04-ss-1881k
-  - 05-ss-1698k
-  - 06-hysteria-1149k
+  - 01-hysteria2-2829k
+  - 02-vless-2536k
+  - 03-http-1622k
+  - 04-hysteria-1068k
+  - 05-hysteria-882k
+  - 06-http-1260k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
