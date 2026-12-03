@@ -31,15 +31,45 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- password: 2902c46c8493
+- server: assets.mediahubcorp.uk
   port: 443
-  server: er8u54dh.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
+  type: vless
+  uuid: 7a23916f-217d-4121-af44-b6f0f9ee31a6
+  tls: true
+  alpn:
+  - h2
+  servername: assets.mediahubcorp.uk
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: media.v2.ObjectService
   udp: true
-  client-fingerprint: chrome
-  name: 01-anytls-3747k
+  name: 01-vless-2717k
+- type: tuic
+  server: quick2.634570.xyz
+  port: 33556
+  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
+  password: alvin9999.com
+  tls: true
+  servername: quick2.634570.xyz
+  sni: quick2.634570.xyz
+  skip-cert-verify: false
+  alpn:
+  - h3
+  congestion-controller: cubic
+  udp-relay-mode: native
+  name: 02-tuic-2280k
+- password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  skip-cert-verify: false
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  udp: true
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: 03-http-2069k
 - type: hysteria
   server: 62.210.124.132
   port: 24667
@@ -53,7 +83,7 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-  name: 02-hysteria-1180k
+  name: 04-hysteria-1253k
 - type: hysteria
   server: 38.6.222.131
   port: 11008
@@ -67,30 +97,9 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-  name: 03-hysteria-1122k
-- port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 04-http-1588k
+  name: 05-hysteria-1147k
 - type: hysteria
-  server: 38.6.222.132
-  port: 11008
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '11'
-  down: '55'
-  auth-str: dongtaiwang.com
-  name: 05-hysteria-1104k
-- type: hysteria
-  server: 137.175.82.41
+  server: 137.175.82.42
   port: 20022
   password: dongtaiwang.com
   tls: true
@@ -99,20 +108,20 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-  up: '11'
-  down: '55'
+  up: '20'
+  down: '20'
   auth-str: dongtaiwang.com
-  name: 06-hysteria-1074k
+  name: 06-hysteria-1141k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-anytls-3747k
-  - 02-hysteria-1180k
-  - 03-hysteria-1122k
-  - 04-http-1588k
-  - 05-hysteria-1104k
-  - 06-hysteria-1074k
+  - 01-vless-2717k
+  - 02-tuic-2280k
+  - 03-http-2069k
+  - 04-hysteria-1253k
+  - 05-hysteria-1147k
+  - 06-hysteria-1141k
   - Fastest
   - Auto
   - LB
@@ -121,35 +130,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-anytls-3747k
-  - 02-hysteria-1180k
-  - 03-hysteria-1122k
-  - 04-http-1588k
-  - 05-hysteria-1104k
-  - 06-hysteria-1074k
+  - 01-vless-2717k
+  - 02-tuic-2280k
+  - 03-http-2069k
+  - 04-hysteria-1253k
+  - 05-hysteria-1147k
+  - 06-hysteria-1141k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-3747k
-  - 02-hysteria-1180k
-  - 03-hysteria-1122k
-  - 04-http-1588k
-  - 05-hysteria-1104k
-  - 06-hysteria-1074k
+  - 01-vless-2717k
+  - 02-tuic-2280k
+  - 03-http-2069k
+  - 04-hysteria-1253k
+  - 05-hysteria-1147k
+  - 06-hysteria-1141k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-3747k
-  - 02-hysteria-1180k
-  - 03-hysteria-1122k
-  - 04-http-1588k
-  - 05-hysteria-1104k
-  - 06-hysteria-1074k
+  - 01-vless-2717k
+  - 02-tuic-2280k
+  - 03-http-2069k
+  - 04-hysteria-1253k
+  - 05-hysteria-1147k
+  - 06-hysteria-1141k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
