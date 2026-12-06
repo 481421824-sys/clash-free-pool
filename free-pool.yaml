@@ -31,20 +31,21 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- type: hysteria
-  server: 38.6.222.132
-  port: 11008
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '11'
-  down: '55'
-  auth-str: dongtaiwang.com
-  name: 01-hysteria-1115k
+- password: 96c05d38-f509-4968-8970-4a11918983ec
+  port: 443
+  server: 177.3.221.167
+  skip-cert-verify: false
+  sni: de-reserv.alderfield.apruxdomain.xyz
+  type: hysteria2
+  name: 01-hysteria2-1949k
+- password: 8bc569d4-ecad-4e0a-adda-4aabf731e1b0
+  port: 443
+  server: 138.124.241.81
+  skip-cert-verify: false
+  sni: media.embrofree.org
+  tls: false
+  type: hysteria2
+  name: 02-hysteria2-1539k
 - type: hysteria
   server: 62.210.124.132
   port: 24667
@@ -58,21 +59,7 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-  name: 02-hysteria-1114k
-- type: hysteria
-  server: 38.6.222.131
-  port: 11008
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '11'
-  down: '55'
-  auth-str: dongtaiwang.com
-  name: 03-hysteria-1100k
+  name: 03-hysteria-1154k
 - type: hysteria
   server: 137.175.82.42
   port: 20022
@@ -86,40 +73,38 @@ proxies:
   up: '20'
   down: '20'
   auth-str: dongtaiwang.com
-  name: 04-hysteria-1072k
-- port: 443
-  server: 172.64.69.89
+  name: 04-hysteria-995k
+- type: hysteria
+  server: 137.175.82.41
+  port: 20022
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
   skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 05-http-1340k
-- server: 153.56.231.249
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+  name: 05-hysteria-900k
+- password: PEisy6m-98HcX1TWZt0yXiCS7jRZG4IzKQTXo6k1qb4
   port: 443
-  type: vless
-  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
-  tls: true
-  reality-opts:
-    public-key: IbrCHP5QoxtZUsiQ52wbZ2HRJqDLD5WErUHSFzCNWAQ
-    short-id: 761e084bfa7e0c78
-  servername: b1fca7g.pl11.hopnode.icu
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 9de69a52a650
-  udp: true
-  name: 06-vless-808k
+  server: 48.102.130.17
+  sni: de2.substituteme.space
+  tls: false
+  type: hysteria2
+  name: 06-hysteria2-751k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-1115k
-  - 02-hysteria-1114k
-  - 03-hysteria-1100k
-  - 04-hysteria-1072k
-  - 05-http-1340k
-  - 06-vless-808k
+  - 01-hysteria2-1949k
+  - 02-hysteria2-1539k
+  - 03-hysteria-1154k
+  - 04-hysteria-995k
+  - 05-hysteria-900k
+  - 06-hysteria2-751k
   - Fastest
   - Auto
   - LB
@@ -128,35 +113,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-1115k
-  - 02-hysteria-1114k
-  - 03-hysteria-1100k
-  - 04-hysteria-1072k
-  - 05-http-1340k
-  - 06-vless-808k
+  - 01-hysteria2-1949k
+  - 02-hysteria2-1539k
+  - 03-hysteria-1154k
+  - 04-hysteria-995k
+  - 05-hysteria-900k
+  - 06-hysteria2-751k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-1115k
-  - 02-hysteria-1114k
-  - 03-hysteria-1100k
-  - 04-hysteria-1072k
-  - 05-http-1340k
-  - 06-vless-808k
+  - 01-hysteria2-1949k
+  - 02-hysteria2-1539k
+  - 03-hysteria-1154k
+  - 04-hysteria-995k
+  - 05-hysteria-900k
+  - 06-hysteria2-751k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-1115k
-  - 02-hysteria-1114k
-  - 03-hysteria-1100k
-  - 04-hysteria-1072k
-  - 05-http-1340k
-  - 06-vless-808k
+  - 01-hysteria2-1949k
+  - 02-hysteria2-1539k
+  - 03-hysteria-1154k
+  - 04-hysteria-995k
+  - 05-hysteria-900k
+  - 06-hysteria2-751k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
