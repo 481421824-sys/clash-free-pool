@@ -31,78 +31,88 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- auth: 41edb44c8e
-  password: 41edb44c8e
-  port: 11592
-  server: 103.88.243.142
-  skip-cert-verify: true
-  sni: srv-17e124.21freedom.net
-  tls: false
-  type: hysteria2
-  name: 01-hysteria2-2803k
-- server: 47.250.88.209
+- client-fingerprint: chrome
+  password: 2902c46c8493
   port: 443
-  type: ss
-  cipher: aes-256-cfb
-  password: amazonskr05
-  udp: true
-  name: 02-ss-2959k
-- password: 2902c46c8493
-  port: 443
-  server: er8u54dh.df6h451rh.xin
+  server: ibsdsf.df6h451rh.xin
   skip-cert-verify: true
-  sni: px.ads.linkedin.com
+  sni: docs.microsoft.com
   type: anytls
   udp: true
-  client-fingerprint: chrome
-  name: 03-anytls-2122k
-- type: hysteria
-  server: 62.210.124.132
-  port: 24667
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '11'
-  down: '55'
-  auth-str: dongtaiwang.com
-  name: 04-hysteria-1334k
-- type: anytls
-  server: ibsdsf.df6h451rh.xin
+  name: 01-anytls-2602k
+- alpn:
+  - h2
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+  network: grpc
   port: 443
-  password: 2902c46c8493
+  server: 45.95.169.31
+  servername: cloud-3ijg.sagereef.org
   tls: true
-  servername: docs.microsoft.com
-  sni: docs.microsoft.com
+  type: vless
+  udp: true
+  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+  xudp: true
+  name: 02-vless-2032k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  port: 24667
+  protocol: udp
+  server: 62.210.124.132
   skip-cert-verify: true
-  client-fingerprint: chrome
-  name: 05-anytls-1422k
-- server: 9.247.23.153
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  name: 03-hysteria-1284k
+- server: 194.87.138.206
   port: 443
   type: vless
-  uuid: 3fca127d-f515-4afe-8742-32478fc784e4
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
   tls: true
+  packet-encoding: xudp
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  servername: crops-video.download
+    public-key: dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418
+    short-id: c47eebaddf019503
+  servername: kz4.nfnpx.online
   client-fingerprint: firefox
   network: tcp
   udp: true
-  name: 06-vless-1088k
+  name: 04-vless-846k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  password: dongtaiwang.com
+  port: 11008
+  server: 38.6.222.132
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
+  name: 05-hysteria-977k
+- port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 06-http-1245k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria2-2803k
-  - 02-ss-2959k
-  - 03-anytls-2122k
-  - 04-hysteria-1334k
-  - 05-anytls-1422k
-  - 06-vless-1088k
+  - 01-anytls-2602k
+  - 02-vless-2032k
+  - 03-hysteria-1284k
+  - 04-vless-846k
+  - 05-hysteria-977k
+  - 06-http-1245k
   - Fastest
   - Auto
   - LB
@@ -111,35 +121,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria2-2803k
-  - 02-ss-2959k
-  - 03-anytls-2122k
-  - 04-hysteria-1334k
-  - 05-anytls-1422k
-  - 06-vless-1088k
+  - 01-anytls-2602k
+  - 02-vless-2032k
+  - 03-hysteria-1284k
+  - 04-vless-846k
+  - 05-hysteria-977k
+  - 06-http-1245k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria2-2803k
-  - 02-ss-2959k
-  - 03-anytls-2122k
-  - 04-hysteria-1334k
-  - 05-anytls-1422k
-  - 06-vless-1088k
+  - 01-anytls-2602k
+  - 02-vless-2032k
+  - 03-hysteria-1284k
+  - 04-vless-846k
+  - 05-hysteria-977k
+  - 06-http-1245k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria2-2803k
-  - 02-ss-2959k
-  - 03-anytls-2122k
-  - 04-hysteria-1334k
-  - 05-anytls-1422k
-  - 06-vless-1088k
+  - 01-anytls-2602k
+  - 02-vless-2032k
+  - 03-hysteria-1284k
+  - 04-vless-846k
+  - 05-hysteria-977k
+  - 06-http-1245k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
