@@ -31,43 +31,30 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- client-fingerprint: chrome
-  password: 2902c46c8493
+- server: lt.happy-cozy.com
   port: 443
-  server: ibsdsf.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-  name: 01-anytls-2602k
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  network: grpc
-  port: 443
-  server: 45.95.169.31
-  servername: cloud-3ijg.sagereef.org
-  tls: true
   type: vless
+  uuid: aeb891b8-defc-4148-5355-b078eefc9a58
+  tls: true
+  reality-opts:
+    public-key: crrfc5CMT2oRHKZ0HIGB8MyOrfN3aFw36eIi6_VIYCs
+    short-id: 595704f74eb6
+  servername: ufw.org
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: UserService
   udp: true
-  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-  xudp: true
-  name: 02-vless-2032k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  port: 24667
-  protocol: udp
-  server: 62.210.124.132
+  name: 01-vless-2972k
+- port: 443
+  server: 172.64.69.89
   skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  name: 03-hysteria-1284k
-- server: 194.87.138.206
+  tls: true
+  type: http
+  udp: true
+  name: 02-http-1512k
+- server: 144.31.131.7
   port: 443
   type: vless
   uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
@@ -75,44 +62,43 @@ proxies:
   packet-encoding: xudp
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418
-    short-id: c47eebaddf019503
-  servername: kz4.nfnpx.online
+    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
+    short-id: 9169314a19131b2f
+  servername: by1.nfnpx.online
   client-fingerprint: firefox
   network: tcp
   udp: true
-  name: 04-vless-846k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  password: dongtaiwang.com
-  port: 11008
-  server: 38.6.222.132
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  type: hysteria
-  up: '11'
-  name: 05-hysteria-977k
+  name: 03-vless-892k
 - port: 443
-  server: 172.64.69.89
+  server: 172.64.68.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 04-http-1446k
+- port: 9002
+  server: 84.17.47.125
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 06-http-1245k
+  name: 05-http-743k
+- port: 6103
+  server: 87.98.174.157
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 06-http-595k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-anytls-2602k
-  - 02-vless-2032k
-  - 03-hysteria-1284k
-  - 04-vless-846k
-  - 05-hysteria-977k
-  - 06-http-1245k
+  - 01-vless-2972k
+  - 02-http-1512k
+  - 03-vless-892k
+  - 04-http-1446k
+  - 05-http-743k
+  - 06-http-595k
   - Fastest
   - Auto
   - LB
@@ -121,35 +107,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-anytls-2602k
-  - 02-vless-2032k
-  - 03-hysteria-1284k
-  - 04-vless-846k
-  - 05-hysteria-977k
-  - 06-http-1245k
+  - 01-vless-2972k
+  - 02-http-1512k
+  - 03-vless-892k
+  - 04-http-1446k
+  - 05-http-743k
+  - 06-http-595k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-2602k
-  - 02-vless-2032k
-  - 03-hysteria-1284k
-  - 04-vless-846k
-  - 05-hysteria-977k
-  - 06-http-1245k
+  - 01-vless-2972k
+  - 02-http-1512k
+  - 03-vless-892k
+  - 04-http-1446k
+  - 05-http-743k
+  - 06-http-595k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-2602k
-  - 02-vless-2032k
-  - 03-hysteria-1284k
-  - 04-vless-846k
-  - 05-hysteria-977k
-  - 06-http-1245k
+  - 01-vless-2972k
+  - 02-http-1512k
+  - 03-vless-892k
+  - 04-http-1446k
+  - 05-http-743k
+  - 06-http-595k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
