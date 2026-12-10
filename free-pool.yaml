@@ -31,74 +31,68 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- server: lt.happy-cozy.com
-  port: 443
-  type: vless
-  uuid: aeb891b8-defc-4148-5355-b078eefc9a58
-  tls: true
-  reality-opts:
-    public-key: crrfc5CMT2oRHKZ0HIGB8MyOrfN3aFw36eIi6_VIYCs
-    short-id: 595704f74eb6
-  servername: ufw.org
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: UserService
+- type: trojan
+  network: tcp
+  server: hkff.fzvip1.com
+  port: 27110
+  password: 9ec9f3de-cb43-418e-9377-22e5e404c784
+  skip-cert-verify: true
   udp: true
-  name: 01-vless-2972k
+  sni: www.biliimg.com
+  client-fingerprint: chrome
+  name: 01-trojan-3311k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  port: 24667
+  protocol: udp
+  server: 62.210.70.191
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  name: 02-hysteria-1213k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  port: 11008
+  server: 38.6.222.132
+  skip-cert-verify: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
+  name: 03-hysteria-1111k
+- port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 04-http-1489k
+- port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 05-http-1151k
 - port: 443
   server: 172.64.69.89
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 02-http-1512k
-- server: 144.31.131.7
-  port: 443
-  type: vless
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
-    short-id: 9169314a19131b2f
-  servername: by1.nfnpx.online
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  name: 03-vless-892k
-- port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: 04-http-1446k
-- port: 9002
-  server: 84.17.47.125
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 05-http-743k
-- port: 6103
-  server: 87.98.174.157
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 06-http-595k
+  name: 06-http-1151k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-vless-2972k
-  - 02-http-1512k
-  - 03-vless-892k
-  - 04-http-1446k
-  - 05-http-743k
-  - 06-http-595k
+  - 01-trojan-3311k
+  - 02-hysteria-1213k
+  - 03-hysteria-1111k
+  - 04-http-1489k
+  - 05-http-1151k
+  - 06-http-1151k
   - Fastest
   - Auto
   - LB
@@ -107,35 +101,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-vless-2972k
-  - 02-http-1512k
-  - 03-vless-892k
-  - 04-http-1446k
-  - 05-http-743k
-  - 06-http-595k
+  - 01-trojan-3311k
+  - 02-hysteria-1213k
+  - 03-hysteria-1111k
+  - 04-http-1489k
+  - 05-http-1151k
+  - 06-http-1151k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-vless-2972k
-  - 02-http-1512k
-  - 03-vless-892k
-  - 04-http-1446k
-  - 05-http-743k
-  - 06-http-595k
+  - 01-trojan-3311k
+  - 02-hysteria-1213k
+  - 03-hysteria-1111k
+  - 04-http-1489k
+  - 05-http-1151k
+  - 06-http-1151k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-vless-2972k
-  - 02-http-1512k
-  - 03-vless-892k
-  - 04-http-1446k
-  - 05-http-743k
-  - 06-http-595k
+  - 01-trojan-3311k
+  - 02-hysteria-1213k
+  - 03-hysteria-1111k
+  - 04-http-1489k
+  - 05-http-1151k
+  - 06-http-1151k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
