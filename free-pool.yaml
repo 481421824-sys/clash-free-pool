@@ -31,16 +31,24 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- type: trojan
-  network: tcp
-  server: hkff.fzvip1.com
-  port: 27110
-  password: 9ec9f3de-cb43-418e-9377-22e5e404c784
+- auth: 41edb44c8e
+  password: 41edb44c8e
+  port: 11592
+  server: 103.88.243.142
   skip-cert-verify: true
+  sni: srv-17e124.21freedom.net
+  tls: false
+  type: hysteria2
+  name: 01-hysteria2-2499k
+- client-fingerprint: chrome
+  password: 0324fbc29561
+  port: 443
+  server: 5641sdds.df6h451rh.xin
+  skip-cert-verify: true
+  sni: images.ctfassets.net
+  type: anytls
   udp: true
-  sni: www.biliimg.com
-  client-fingerprint: chrome
-  name: 01-trojan-3311k
+  name: 02-anytls-1798k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -52,47 +60,54 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 11 Mbps
-  name: 02-hysteria-1213k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
+  name: 03-hysteria-1342k
+- server: 38.6.222.131
   port: 11008
-  server: 38.6.222.132
-  skip-cert-verify: true
   type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-  name: 03-hysteria-1111k
-- port: 443
-  server: 172.64.68.89
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  sni: bing.com
   skip-cert-verify: true
-  tls: true
-  type: http
-  name: 04-http-1489k
-- port: 9002
-  server: 138.199.35.217
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: 05-http-1151k
-- port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  tls: true
-  type: http
+  alpn:
+  - h3
   udp: true
-  name: 06-http-1151k
+  name: 04-hysteria-1159k
+- server: 137.175.82.42
+  port: 20022
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  name: 05-hysteria-1095k
+- client-fingerprint: chrome
+  password: 0324fbc29561
+  port: 443
+  server: a54ge.df6h451rh.xin
+  skip-cert-verify: true
+  sni: docs.microsoft.com
+  type: anytls
+  udp: true
+  name: 06-anytls-1093k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-trojan-3311k
-  - 02-hysteria-1213k
-  - 03-hysteria-1111k
-  - 04-http-1489k
-  - 05-http-1151k
-  - 06-http-1151k
+  - 01-hysteria2-2499k
+  - 02-anytls-1798k
+  - 03-hysteria-1342k
+  - 04-hysteria-1159k
+  - 05-hysteria-1095k
+  - 06-anytls-1093k
   - Fastest
   - Auto
   - LB
@@ -101,35 +116,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-trojan-3311k
-  - 02-hysteria-1213k
-  - 03-hysteria-1111k
-  - 04-http-1489k
-  - 05-http-1151k
-  - 06-http-1151k
+  - 01-hysteria2-2499k
+  - 02-anytls-1798k
+  - 03-hysteria-1342k
+  - 04-hysteria-1159k
+  - 05-hysteria-1095k
+  - 06-anytls-1093k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-trojan-3311k
-  - 02-hysteria-1213k
-  - 03-hysteria-1111k
-  - 04-http-1489k
-  - 05-http-1151k
-  - 06-http-1151k
+  - 01-hysteria2-2499k
+  - 02-anytls-1798k
+  - 03-hysteria-1342k
+  - 04-hysteria-1159k
+  - 05-hysteria-1095k
+  - 06-anytls-1093k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-trojan-3311k
-  - 02-hysteria-1213k
-  - 03-hysteria-1111k
-  - 04-http-1489k
-  - 05-http-1151k
-  - 06-http-1151k
+  - 01-hysteria2-2499k
+  - 02-anytls-1798k
+  - 03-hysteria-1342k
+  - 04-hysteria-1159k
+  - 05-hysteria-1095k
+  - 06-anytls-1093k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
