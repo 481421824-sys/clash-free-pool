@@ -31,76 +31,34 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- client-fingerprint: chrome
-  password: 0324fbc29561
-  port: 443
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
-  udp: true
-  name: 01-anytls-3121k
-- server: 45.88.177.7
-  port: 443
-  type: vless
-  uuid: 107f9488-11b1-4b69-b57a-f8c6fbc9a7b2
-  tls: true
-  reality-opts:
-    public-key: mLdPAy9YYHWYCd0p8tNjc84qZn6QVfIQ1klcZMjHxFY
-    short-id: c8df58dd5062193b
-  servername: assets.sosun4ik.top
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: grpc-matryoshka-entry-9x4q
-  udp: true
-  name: 02-vless-2098k
-- server: 198.247.70.193
-  port: 33556
-  type: tuic
-  password: alvin9999.com
-  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
-  sni: quick2.634570.xyz
-  skip-cert-verify: true
-  alpn:
+- alpn:
   - h3
+  congestion-controller: bbr
   disable-sni: false
+  password: alvin9999.com
+  port: 33556
   reduce-rtt: false
   request-timeout: 0
+  server: 198.247.70.193
+  skip-cert-verify: true
+  sni: quick2.634570.xyz
+  type: tuic
   udp-relay-mode: native
-  congestion-controller: bbr
-  name: 03-tuic-2227k
-- server: assets.sosun4ik.top
+  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
+  name: 01-tuic-2474k
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 136.176.200.9
+  type: ss
+  name: 02-ss-1798k
+- server: 47.251.252.188
   port: 443
-  type: vless
-  uuid: 107f9488-11b1-4b69-b57a-f8c6fbc9a7b2
-  tls: true
-  reality-opts:
-    public-key: mLdPAy9YYHWYCd0p8tNjc84qZn6QVfIQ1klcZMjHxFY
-    short-id: c8df58dd5062193b
-  servername: assets.sosun4ik.top
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: grpc-matryoshka-entry-9x4q
+  type: ss
+  cipher: aes-256-cfb
+  password: amazonskr05
   udp: true
-  name: 04-vless-1846k
-- server: 72.56.243.30
-  port: 25566
-  type: vless
-  uuid: ab1cd3b1-db08-4088-9a1a-c4de97a62789
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-    short-id: 43dcff53849b81e6
-  servername: kookas.fi
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  name: 05-vless-955k
+  name: 03-ss-1460k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -114,17 +72,30 @@ proxies:
   type: hysteria
   udp: true
   up: 11
-  name: 06-hysteria-1112k
+  name: 04-hysteria-1136k
+- port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 05-http-1577k
+- port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 06-http-1567k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-anytls-3121k
-  - 02-vless-2098k
-  - 03-tuic-2227k
-  - 04-vless-1846k
-  - 05-vless-955k
-  - 06-hysteria-1112k
+  - 01-tuic-2474k
+  - 02-ss-1798k
+  - 03-ss-1460k
+  - 04-hysteria-1136k
+  - 05-http-1577k
+  - 06-http-1567k
   - Fastest
   - Auto
   - LB
@@ -133,35 +104,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-anytls-3121k
-  - 02-vless-2098k
-  - 03-tuic-2227k
-  - 04-vless-1846k
-  - 05-vless-955k
-  - 06-hysteria-1112k
+  - 01-tuic-2474k
+  - 02-ss-1798k
+  - 03-ss-1460k
+  - 04-hysteria-1136k
+  - 05-http-1577k
+  - 06-http-1567k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-3121k
-  - 02-vless-2098k
-  - 03-tuic-2227k
-  - 04-vless-1846k
-  - 05-vless-955k
-  - 06-hysteria-1112k
+  - 01-tuic-2474k
+  - 02-ss-1798k
+  - 03-ss-1460k
+  - 04-hysteria-1136k
+  - 05-http-1577k
+  - 06-http-1567k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-3121k
-  - 02-vless-2098k
-  - 03-tuic-2227k
-  - 04-vless-1846k
-  - 05-vless-955k
-  - 06-hysteria-1112k
+  - 01-tuic-2474k
+  - 02-ss-1798k
+  - 03-ss-1460k
+  - 04-hysteria-1136k
+  - 05-http-1577k
+  - 06-http-1567k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
