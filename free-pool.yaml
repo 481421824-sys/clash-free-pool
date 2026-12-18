@@ -31,68 +31,52 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- password: 2902c46c8493
-  port: 443
-  server: er8u54dh.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
-  udp: true
-  client-fingerprint: chrome
-  name: 01-anytls-1930k
-- server: 76.9.109.79
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  name: 02-vless-1228k
 - cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 76.9.109.54
+  server: 158.173.142.9
   type: ss
-  name: 03-ss-1419k
-- alterId: 0
-  cipher: auto
-  port: 1270
-  server: 76.9.109.17
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  client-fingerprint: chrome
-  name: 04-vmess-1399k
-- port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: 05-http-1586k
-- port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 06-http-1552k
+  name: 01-ss-1318k
+- server: 40.27.216.63
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 02-ss-1284k
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.142.209
+  type: ss
+  name: 03-ss-1263k
+- server: 40.27.216.54
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 04-ss-1230k
+- server: 40.27.216.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 05-ss-1215k
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 40.27.216.9
+  type: ss
+  name: 06-ss-1206k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-anytls-1930k
-  - 02-vless-1228k
-  - 03-ss-1419k
-  - 04-vmess-1399k
-  - 05-http-1586k
-  - 06-http-1552k
+  - 01-ss-1318k
+  - 02-ss-1284k
+  - 03-ss-1263k
+  - 04-ss-1230k
+  - 05-ss-1215k
+  - 06-ss-1206k
   - Fastest
   - Auto
   - LB
@@ -101,35 +85,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-anytls-1930k
-  - 02-vless-1228k
-  - 03-ss-1419k
-  - 04-vmess-1399k
-  - 05-http-1586k
-  - 06-http-1552k
+  - 01-ss-1318k
+  - 02-ss-1284k
+  - 03-ss-1263k
+  - 04-ss-1230k
+  - 05-ss-1215k
+  - 06-ss-1206k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-1930k
-  - 02-vless-1228k
-  - 03-ss-1419k
-  - 04-vmess-1399k
-  - 05-http-1586k
-  - 06-http-1552k
+  - 01-ss-1318k
+  - 02-ss-1284k
+  - 03-ss-1263k
+  - 04-ss-1230k
+  - 05-ss-1215k
+  - 06-ss-1206k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-1930k
-  - 02-vless-1228k
-  - 03-ss-1419k
-  - 04-vmess-1399k
-  - 05-http-1586k
-  - 06-http-1552k
+  - 01-ss-1318k
+  - 02-ss-1284k
+  - 03-ss-1263k
+  - 04-ss-1230k
+  - 05-ss-1215k
+  - 06-ss-1206k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
