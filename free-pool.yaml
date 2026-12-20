@@ -31,58 +31,70 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 185.122.130.9
-  type: ss
-  name: 01-ss-1415k
-- server: 40.27.216.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  name: 02-ss-1286k
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.173.142.9
-  type: ss
-  name: 03-ss-1186k
-- server: 40.27.216.63
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  name: 04-ss-1166k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  port: 33221
+  port: 25672
   protocol: udp
-  server: 62.210.70.191
+  server: 137.175.82.41
   skip-cert-verify: true
   sni: bing.com
   type: hysteria
   up: 11 Mbps
-  name: 05-hysteria-952k
+  name: 01-hysteria-1642k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  port: 25671
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  name: 02-hysteria-1631k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  port: 25673
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  name: 03-hysteria-1608k
 - cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 40.27.216.27
+  server: 76.9.109.81
   type: ss
-  name: 06-ss-1039k
+  name: 04-ss-1418k
+- server: 76.9.109.54
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 05-ss-1415k
+- server: 76.9.109.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 06-ss-1406k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-ss-1415k
-  - 02-ss-1286k
-  - 03-ss-1186k
-  - 04-ss-1166k
-  - 05-hysteria-952k
-  - 06-ss-1039k
+  - 01-hysteria-1642k
+  - 02-hysteria-1631k
+  - 03-hysteria-1608k
+  - 04-ss-1418k
+  - 05-ss-1415k
+  - 06-ss-1406k
   - Fastest
   - Auto
   - LB
@@ -91,35 +103,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-ss-1415k
-  - 02-ss-1286k
-  - 03-ss-1186k
-  - 04-ss-1166k
-  - 05-hysteria-952k
-  - 06-ss-1039k
+  - 01-hysteria-1642k
+  - 02-hysteria-1631k
+  - 03-hysteria-1608k
+  - 04-ss-1418k
+  - 05-ss-1415k
+  - 06-ss-1406k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-ss-1415k
-  - 02-ss-1286k
-  - 03-ss-1186k
-  - 04-ss-1166k
-  - 05-hysteria-952k
-  - 06-ss-1039k
+  - 01-hysteria-1642k
+  - 02-hysteria-1631k
+  - 03-hysteria-1608k
+  - 04-ss-1418k
+  - 05-ss-1415k
+  - 06-ss-1406k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-ss-1415k
-  - 02-ss-1286k
-  - 03-ss-1186k
-  - 04-ss-1166k
-  - 05-hysteria-952k
-  - 06-ss-1039k
+  - 01-hysteria-1642k
+  - 02-hysteria-1631k
+  - 03-hysteria-1608k
+  - 04-ss-1418k
+  - 05-ss-1415k
+  - 06-ss-1406k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
