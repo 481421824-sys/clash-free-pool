@@ -43,88 +43,70 @@ proxies:
   type: hysteria
   up: 20 Mbps
   x-toolall-mihomo: true
-  name: 01-hysteria-964k
+  name: 01-hysteria-1191k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   down: '100'
-  password: dongtaiwang.com
   port: 35678
   server: 204.202.24.20
-  servername: www.bing.com
   skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
   type: hysteria
   up: '100'
   x-toolall-mihomo: true
-  name: 02-hysteria-938k
-- alpn:
-  - h3
+  name: 02-hysteria-1137k
+- server: 38.174.184.194
+  port: 20022
+  type: hysteria
+  auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
-  down: 55 Mbps
-  port: 25672
+  up: 20
+  down: 20
   protocol: udp
-  server: 137.175.82.41
   skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  x-toolall-mihomo: true
-  name: 03-hysteria-774k
-- alpn:
+  alpn:
   - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  password: dongtaiwang.com
-  port: 25672
-  server: 137.175.82.43
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
+  udp: true
+  name: 03-hysteria-1062k
+- server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
   tls: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-  name: 04-hysteria-686k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  port: 25673
-  protocol: udp
-  server: 137.175.82.44
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  name: 04-vless-870k
+- port: 443
+  server: 172.64.68.89
   skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  x-toolall-mihomo: true
-  name: 05-hysteria-658k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
-  password: dongtaiwang.com
-  port: 25674
-  server: 38.174.184.195
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
   tls: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
-  name: 06-hysteria-548k
+  type: http
+  udp: true
+  name: 05-http-1388k
+- port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 06-http-1375k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-964k
-  - 02-hysteria-938k
-  - 03-hysteria-774k
-  - 04-hysteria-686k
-  - 05-hysteria-658k
-  - 06-hysteria-548k
+  - 01-hysteria-1191k
+  - 02-hysteria-1137k
+  - 03-hysteria-1062k
+  - 04-vless-870k
+  - 05-http-1388k
+  - 06-http-1375k
   - Fastest
   - Auto
   - LB
@@ -133,35 +115,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-964k
-  - 02-hysteria-938k
-  - 03-hysteria-774k
-  - 04-hysteria-686k
-  - 05-hysteria-658k
-  - 06-hysteria-548k
+  - 01-hysteria-1191k
+  - 02-hysteria-1137k
+  - 03-hysteria-1062k
+  - 04-vless-870k
+  - 05-http-1388k
+  - 06-http-1375k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-964k
-  - 02-hysteria-938k
-  - 03-hysteria-774k
-  - 04-hysteria-686k
-  - 05-hysteria-658k
-  - 06-hysteria-548k
+  - 01-hysteria-1191k
+  - 02-hysteria-1137k
+  - 03-hysteria-1062k
+  - 04-vless-870k
+  - 05-http-1388k
+  - 06-http-1375k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-964k
-  - 02-hysteria-938k
-  - 03-hysteria-774k
-  - 04-hysteria-686k
-  - 05-hysteria-658k
-  - 06-hysteria-548k
+  - 01-hysteria-1191k
+  - 02-hysteria-1137k
+  - 03-hysteria-1062k
+  - 04-vless-870k
+  - 05-http-1388k
+  - 06-http-1375k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
