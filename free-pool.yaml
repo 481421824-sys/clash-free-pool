@@ -31,69 +31,100 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  skip-cert-verify: false
-  sni: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: 01-http-1912k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
-  down: '100'
-  port: 35678
-  server: 204.202.24.20
-  skip-cert-verify: true
-  type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
-  name: 02-hysteria-1163k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
+  down: 20 Mbps
   port: 35678
   protocol: udp
   server: 204.202.24.21
   skip-cert-verify: true
+  sni: www.bing.com
+  type: hysteria
+  up: 20 Mbps
+  x-toolall-mihomo: true
+  name: 01-hysteria-964k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '100'
+  password: dongtaiwang.com
+  port: 35678
+  server: 204.202.24.20
+  servername: www.bing.com
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: hysteria
+  up: '100'
+  x-toolall-mihomo: true
+  name: 02-hysteria-938k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  port: 25672
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  x-toolall-mihomo: true
+  name: 03-hysteria-774k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  password: dongtaiwang.com
+  port: 25672
+  server: 137.175.82.43
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
+  name: 04-hysteria-686k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  port: 25673
+  protocol: udp
+  server: 137.175.82.44
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  x-toolall-mihomo: true
+  name: 05-hysteria-658k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '20'
+  password: dongtaiwang.com
+  port: 25674
+  server: 38.174.184.195
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
   type: hysteria
   up: '20'
   x-toolall-mihomo: true
-  name: 03-hysteria-1146k
-- server: 82.153.62.145
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 04-ss-955k
-- port: 9002
-  server: 138.199.35.202
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 05-http-1130k
-- port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 06-http-1097k
+  name: 06-hysteria-548k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-http-1912k
-  - 02-hysteria-1163k
-  - 03-hysteria-1146k
-  - 04-ss-955k
-  - 05-http-1130k
-  - 06-http-1097k
+  - 01-hysteria-964k
+  - 02-hysteria-938k
+  - 03-hysteria-774k
+  - 04-hysteria-686k
+  - 05-hysteria-658k
+  - 06-hysteria-548k
   - Fastest
   - Auto
   - LB
@@ -102,35 +133,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-http-1912k
-  - 02-hysteria-1163k
-  - 03-hysteria-1146k
-  - 04-ss-955k
-  - 05-http-1130k
-  - 06-http-1097k
+  - 01-hysteria-964k
+  - 02-hysteria-938k
+  - 03-hysteria-774k
+  - 04-hysteria-686k
+  - 05-hysteria-658k
+  - 06-hysteria-548k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-http-1912k
-  - 02-hysteria-1163k
-  - 03-hysteria-1146k
-  - 04-ss-955k
-  - 05-http-1130k
-  - 06-http-1097k
+  - 01-hysteria-964k
+  - 02-hysteria-938k
+  - 03-hysteria-774k
+  - 04-hysteria-686k
+  - 05-hysteria-658k
+  - 06-hysteria-548k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-http-1912k
-  - 02-hysteria-1163k
-  - 03-hysteria-1146k
-  - 04-ss-955k
-  - 05-http-1130k
-  - 06-http-1097k
+  - 01-hysteria-964k
+  - 02-hysteria-938k
+  - 03-hysteria-774k
+  - 04-hysteria-686k
+  - 05-hysteria-658k
+  - 06-hysteria-548k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
