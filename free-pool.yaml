@@ -31,82 +31,80 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  port: 35678
-  protocol: udp
-  server: 204.202.24.21
-  skip-cert-verify: true
-  sni: www.bing.com
-  type: hysteria
-  up: 20 Mbps
-  x-toolall-mihomo: true
-  name: 01-hysteria-1191k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '100'
-  port: 35678
-  server: 204.202.24.20
-  skip-cert-verify: true
-  type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
-  name: 02-hysteria-1137k
-- server: 38.174.184.194
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-  name: 03-hysteria-1062k
-- server: 217.217.250.170
+- password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   port: 443
-  type: vless
-  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
-    short-id: 79ce32eef8138ae8
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  name: 04-vless-870k
-- port: 443
-  server: 172.64.68.89
+  server: vpn-fr-001.fastervpn.world
   skip-cert-verify: true
-  tls: true
-  type: http
+  sni: vpn-fr-001.fastervpn.world
+  type: hysteria2
+  name: 01-hysteria2-3592k
+- auth: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
+  obfs: salamander
+  obfs-password: 3EVwb0oCVHdstdqF
+  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
+  port: 8444
+  server: 89.163.239.238
+  skip-cert-verify: true
+  sni: vpn.local
+  type: hysteria2
   udp: true
-  name: 05-http-1388k
+  x-toolall-mihomo: true
+  name: 02-hysteria2-2584k
+- alpn:
+  - h3
+  auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  down: 200
+  obfs: salamander
+  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
+  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  port: 47751
+  server: 172.233.38.94
+  skip-cert-verify: true
+  sni: api.push.apple.com
+  type: hysteria2
+  udp: true
+  up: 100
+  name: 03-hysteria2-2462k
+- obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  port: 8444
+  server: 66.70.179.198
+  skip-cert-verify: true
+  sni: vpn.local
+  type: hysteria2
+  x-toolall-mihomo: true
+  name: 04-hysteria2-1294k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 20
+  port: 25674
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 20
+  name: 05-hysteria-1234k
 - port: 443
   server: 172.64.69.89
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 06-http-1375k
+  name: 06-http-1571k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-1191k
-  - 02-hysteria-1137k
-  - 03-hysteria-1062k
-  - 04-vless-870k
-  - 05-http-1388k
-  - 06-http-1375k
+  - 01-hysteria2-3592k
+  - 02-hysteria2-2584k
+  - 03-hysteria2-2462k
+  - 04-hysteria2-1294k
+  - 05-hysteria-1234k
+  - 06-http-1571k
   - Fastest
   - Auto
   - LB
@@ -115,35 +113,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-1191k
-  - 02-hysteria-1137k
-  - 03-hysteria-1062k
-  - 04-vless-870k
-  - 05-http-1388k
-  - 06-http-1375k
+  - 01-hysteria2-3592k
+  - 02-hysteria2-2584k
+  - 03-hysteria2-2462k
+  - 04-hysteria2-1294k
+  - 05-hysteria-1234k
+  - 06-http-1571k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-1191k
-  - 02-hysteria-1137k
-  - 03-hysteria-1062k
-  - 04-vless-870k
-  - 05-http-1388k
-  - 06-http-1375k
+  - 01-hysteria2-3592k
+  - 02-hysteria2-2584k
+  - 03-hysteria2-2462k
+  - 04-hysteria2-1294k
+  - 05-hysteria-1234k
+  - 06-http-1571k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-1191k
-  - 02-hysteria-1137k
-  - 03-hysteria-1062k
-  - 04-vless-870k
-  - 05-http-1388k
-  - 06-http-1375k
+  - 01-hysteria2-3592k
+  - 02-hysteria2-2584k
+  - 03-hysteria2-2462k
+  - 04-hysteria2-1294k
+  - 05-hysteria-1234k
+  - 06-http-1571k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
