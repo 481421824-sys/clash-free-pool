@@ -31,40 +31,6 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  port: 443
-  server: vpn-fr-001.fastervpn.world
-  skip-cert-verify: true
-  sni: vpn-fr-001.fastervpn.world
-  type: hysteria2
-  name: 01-hysteria2-3592k
-- auth: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
-  obfs: salamander
-  obfs-password: 3EVwb0oCVHdstdqF
-  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
-  port: 8444
-  server: 89.163.239.238
-  skip-cert-verify: true
-  sni: vpn.local
-  type: hysteria2
-  udp: true
-  x-toolall-mihomo: true
-  name: 02-hysteria2-2584k
-- alpn:
-  - h3
-  auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  down: 200
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  port: 47751
-  server: 172.233.38.94
-  skip-cert-verify: true
-  sni: api.push.apple.com
-  type: hysteria2
-  udp: true
-  up: 100
-  name: 03-hysteria2-2462k
 - obfs: salamander
   obfs-password: KCxd7iT2uwrrWvLM
   password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
@@ -74,37 +40,72 @@ proxies:
   sni: vpn.local
   type: hysteria2
   x-toolall-mihomo: true
-  name: 04-hysteria2-1294k
+  name: 01-hysteria2-1503k
+- password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: 02-http-2346k
+- server: 137.175.82.41
+  port: 25672
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  name: 03-hysteria-1295k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 20
-  port: 25674
+  port: 35678
   protocol: udp
-  server: 137.175.82.41
+  server: 204.202.24.21
   skip-cert-verify: true
+  sni: www.bing.com
   type: hysteria
   udp: true
   up: 20
-  name: 05-hysteria-1234k
+  x-toolall-mihomo: true
+  name: 04-hysteria-1180k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  port: 11008
+  protocol: udp
+  server: 38.6.222.132
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 11
+  name: 05-hysteria-1123k
 - port: 443
-  server: 172.64.69.89
+  server: 172.64.68.89
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 06-http-1571k
+  name: 06-http-1589k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria2-3592k
-  - 02-hysteria2-2584k
-  - 03-hysteria2-2462k
-  - 04-hysteria2-1294k
-  - 05-hysteria-1234k
-  - 06-http-1571k
+  - 01-hysteria2-1503k
+  - 02-http-2346k
+  - 03-hysteria-1295k
+  - 04-hysteria-1180k
+  - 05-hysteria-1123k
+  - 06-http-1589k
   - Fastest
   - Auto
   - LB
@@ -113,35 +114,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria2-3592k
-  - 02-hysteria2-2584k
-  - 03-hysteria2-2462k
-  - 04-hysteria2-1294k
-  - 05-hysteria-1234k
-  - 06-http-1571k
+  - 01-hysteria2-1503k
+  - 02-http-2346k
+  - 03-hysteria-1295k
+  - 04-hysteria-1180k
+  - 05-hysteria-1123k
+  - 06-http-1589k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria2-3592k
-  - 02-hysteria2-2584k
-  - 03-hysteria2-2462k
-  - 04-hysteria2-1294k
-  - 05-hysteria-1234k
-  - 06-http-1571k
+  - 01-hysteria2-1503k
+  - 02-http-2346k
+  - 03-hysteria-1295k
+  - 04-hysteria-1180k
+  - 05-hysteria-1123k
+  - 06-http-1589k
   tolerance: 50
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria2-3592k
-  - 02-hysteria2-2584k
-  - 03-hysteria2-2462k
-  - 04-hysteria2-1294k
-  - 05-hysteria-1234k
-  - 06-http-1571k
+  - 01-hysteria2-1503k
+  - 02-http-2346k
+  - 03-hysteria-1295k
+  - 04-hysteria-1180k
+  - 05-hysteria-1123k
+  - 06-http-1589k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
