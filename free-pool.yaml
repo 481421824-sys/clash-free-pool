@@ -31,23 +31,200 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  port: 8444
-  server: 66.70.179.198
+- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  network: http
+  port: 80
+  server: grs2.camellora1.ir
+  tls: false
+  type: vless
+  udp: true
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  name: 01-vless-1218k
+- server: 47.87.178.216
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+  udp: true
+  name: 02-ss-1246k
+- server: 47.87.184.48
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+  udp: true
+  name: 03-ss-1240k
+- client-fingerprint: chrome
+  network: ws
+  port: 7443
+  server: 201.24.113.15
+  servername: rockdash113.argonaft2.online
+  tls: true
+  type: vless
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  ws-opts:
+    headers:
+      Host: rockdash113.argonaft2.online
+    path: /api
+  name: 04-vless-959k
+- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  network: http
+  port: 80
+  server: grs3.camellora1.ir
+  tls: false
+  type: vless
+  udp: true
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  name: 05-vless-886k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  port: 25672
+  protocol: udp
+  server: 137.175.82.43
   skip-cert-verify: true
-  sni: vpn.local
-  type: hysteria2
+  type: hysteria
+  udp: true
+  up: 11
+  name: 06-hysteria-767k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  password: dongtaiwang.com
+  port: 25673
+  server: 137.175.82.41
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
   x-toolall-mihomo: true
-  name: 01-hysteria2-1503k
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
+  name: 07-hysteria-747k
+- port: 9002
+  server: 193.176.84.27
+  skip-cert-verify: true
   tls: true
   type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: 02-http-2346k
+  udp: true
+  name: 08-http-988k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 20
+  port: 25674
+  protocol: udp
+  server: 38.174.184.195
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 20
+  name: 09-hysteria-676k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  password: dongtaiwang.com
+  port: 25673
+  server: 137.175.82.44
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
+  name: 10-hysteria-669k
+- port: 443
+  server: 82.66.235.221
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 11-http-920k
+- port: 443
+  server: 213.109.163.119
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 12-http-893k
+- port: 443
+  server: 193.233.75.115
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 13-http-849k
+- port: 9002
+  server: 193.176.84.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 14-http-790k
+- port: 9002
+  server: 193.176.84.29
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 15-http-699k
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: xhttp
+  port: 8443
+  server: 132.243.65.220
+  servername: ee3.relayhub.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  name: 16-vless-278k
+- server: 47.87.184.38
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+  udp: true
+  name: 17-ss-242k
+- server: 3.252.250.91
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: baBXuW0Z8T38K2Hk7a8LV5kVNX2Shpgqo5mUFJ3bFa4=
+  udp: true
+  name: 18-ss-235k
+- port: 443
+  server: fan.240104.xyz
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 19-http-198k
 - server: 137.175.82.41
   port: 25672
   type: hysteria
@@ -60,52 +237,79 @@ proxies:
   alpn:
   - h3
   udp: true
-  name: 03-hysteria-1295k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  port: 35678
-  protocol: udp
-  server: 204.202.24.21
-  skip-cert-verify: true
-  sni: www.bing.com
-  type: hysteria
-  udp: true
-  up: 20
-  x-toolall-mihomo: true
-  name: 04-hysteria-1180k
+  name: 20-hysteria-661k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
-  port: 11008
+  port: 25671
   protocol: udp
-  server: 38.6.222.132
+  server: 137.175.82.41
   skip-cert-verify: true
   type: hysteria
   udp: true
   up: 11
-  name: 05-hysteria-1123k
-- port: 443
-  server: 172.64.68.89
+  name: 21-hysteria-573k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  port: 25671
+  server: 137.175.82.42
+  skip-cert-verify: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
+  name: 22-hysteria-458k
+- port: 9002
+  server: 193.176.84.33
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 06-http-1589k
+  name: 23-http-607k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 20
+  port: 20022
+  protocol: udp
+  server: 137.175.82.42
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 20
+  name: 24-hysteria-297k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria2-1503k
-  - 02-http-2346k
-  - 03-hysteria-1295k
-  - 04-hysteria-1180k
-  - 05-hysteria-1123k
-  - 06-http-1589k
+  - 01-vless-1218k
+  - 02-ss-1246k
+  - 03-ss-1240k
+  - 04-vless-959k
+  - 05-vless-886k
+  - 06-hysteria-767k
+  - 07-hysteria-747k
+  - 08-http-988k
+  - 09-hysteria-676k
+  - 10-hysteria-669k
+  - 11-http-920k
+  - 12-http-893k
+  - 13-http-849k
+  - 14-http-790k
+  - 15-http-699k
+  - 16-vless-278k
+  - 17-ss-242k
+  - 18-ss-235k
+  - 19-http-198k
+  - 20-hysteria-661k
+  - 21-hysteria-573k
+  - 22-hysteria-458k
+  - 23-http-607k
+  - 24-hysteria-297k
   - Fastest
   - Auto
   - LB
@@ -114,35 +318,89 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria2-1503k
-  - 02-http-2346k
-  - 03-hysteria-1295k
-  - 04-hysteria-1180k
-  - 05-hysteria-1123k
-  - 06-http-1589k
+  - 01-vless-1218k
+  - 02-ss-1246k
+  - 03-ss-1240k
+  - 04-vless-959k
+  - 05-vless-886k
+  - 06-hysteria-767k
+  - 07-hysteria-747k
+  - 08-http-988k
+  - 09-hysteria-676k
+  - 10-hysteria-669k
+  - 11-http-920k
+  - 12-http-893k
+  - 13-http-849k
+  - 14-http-790k
+  - 15-http-699k
+  - 16-vless-278k
+  - 17-ss-242k
+  - 18-ss-235k
+  - 19-http-198k
+  - 20-hysteria-661k
+  - 21-hysteria-573k
+  - 22-hysteria-458k
+  - 23-http-607k
+  - 24-hysteria-297k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
-  interval: 300
+  interval: 180
   proxies:
-  - 01-hysteria2-1503k
-  - 02-http-2346k
-  - 03-hysteria-1295k
-  - 04-hysteria-1180k
-  - 05-hysteria-1123k
-  - 06-http-1589k
-  tolerance: 50
+  - 01-vless-1218k
+  - 02-ss-1246k
+  - 03-ss-1240k
+  - 04-vless-959k
+  - 05-vless-886k
+  - 06-hysteria-767k
+  - 07-hysteria-747k
+  - 08-http-988k
+  - 09-hysteria-676k
+  - 10-hysteria-669k
+  - 11-http-920k
+  - 12-http-893k
+  - 13-http-849k
+  - 14-http-790k
+  - 15-http-699k
+  - 16-vless-278k
+  - 17-ss-242k
+  - 18-ss-235k
+  - 19-http-198k
+  - 20-hysteria-661k
+  - 21-hysteria-573k
+  - 22-hysteria-458k
+  - 23-http-607k
+  - 24-hysteria-297k
+  tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria2-1503k
-  - 02-http-2346k
-  - 03-hysteria-1295k
-  - 04-hysteria-1180k
-  - 05-hysteria-1123k
-  - 06-http-1589k
+  - 01-vless-1218k
+  - 02-ss-1246k
+  - 03-ss-1240k
+  - 04-vless-959k
+  - 05-vless-886k
+  - 06-hysteria-767k
+  - 07-hysteria-747k
+  - 08-http-988k
+  - 09-hysteria-676k
+  - 10-hysteria-669k
+  - 11-http-920k
+  - 12-http-893k
+  - 13-http-849k
+  - 14-http-790k
+  - 15-http-699k
+  - 16-vless-278k
+  - 17-ss-242k
+  - 18-ss-235k
+  - 19-http-198k
+  - 20-hysteria-661k
+  - 21-hysteria-573k
+  - 22-hysteria-458k
+  - 23-http-607k
+  - 24-hysteria-297k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
