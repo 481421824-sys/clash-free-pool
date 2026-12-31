@@ -35,137 +35,78 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
-  down: 20
-  port: 25674
+  down: 55
+  port: 24667
   protocol: udp
-  server: 38.174.184.195
+  server: 62.210.70.191
   skip-cert-verify: true
   type: hysteria
   udp: true
-  up: 20
-  name: 01-hysteria-764k
+  up: 11
+  name: 01-hysteria-600k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 20
-  port: 25674
+  port: 35678
   protocol: udp
-  server: 137.175.82.41
+  server: 204.202.24.21
   skip-cert-verify: true
   type: hysteria
   udp: true
   up: 20
-  name: 02-hysteria-733k
-- server: 137.175.82.41
-  port: 45678
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-  name: 03-hysteria-616k
+  name: 02-hysteria-350k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  port: 25672
+  down: 55 Mbps
+  port: 33221
   protocol: udp
-  server: 137.175.82.43
+  server: 62.210.70.191
   skip-cert-verify: true
+  sni: bing.com
   type: hysteria
+  up: 11 Mbps
+  name: 03-hysteria-193k
+- type: vless
+  network: http
+  server: grs3.camellora1.ir
+  port: 80
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: false
   udp: true
-  up: 11
-  name: 04-hysteria-612k
-- server: 177.202.71.170
-  port: 443
-  type: vless
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA
-    short-id: 58b281371fb21d07
-  servername: plcdn-a1.msemse.ru
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  name: 05-vless-508k
+  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: 04-vless-199k
 - port: 443
-  server: 172.64.68.89
+  server: 5.255.118.82
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-  name: 06-http-857k
+  name: 05-http-217k
 - port: 443
-  server: 172.64.69.89
+  server: 45.33.55.200
   skip-cert-verify: true
   tls: true
   type: http
-  name: 07-http-831k
-- server: 31.77.30.236
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: ee3.relayhub.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    mode: packet-up
-  udp: true
-  name: 08-vless-575k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  port: 20022
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 11
-  name: 09-hysteria-533k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  port: 20022
-  protocol: udp
-  server: 137.175.82.42
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 20
-  name: 10-hysteria-532k
+  name: 06-http-145k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-764k
-  - 02-hysteria-733k
-  - 03-hysteria-616k
-  - 04-hysteria-612k
-  - 05-vless-508k
-  - 06-http-857k
-  - 07-http-831k
-  - 08-vless-575k
-  - 09-hysteria-533k
-  - 10-hysteria-532k
+  - 01-hysteria-600k
+  - 02-hysteria-350k
+  - 03-hysteria-193k
+  - 04-vless-199k
+  - 05-http-217k
+  - 06-http-145k
   - Fastest
   - Auto
   - LB
@@ -174,47 +115,35 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-764k
-  - 02-hysteria-733k
-  - 03-hysteria-616k
-  - 04-hysteria-612k
-  - 05-vless-508k
-  - 06-http-857k
-  - 07-http-831k
-  - 08-vless-575k
-  - 09-hysteria-533k
-  - 10-hysteria-532k
+  - 01-hysteria-600k
+  - 02-hysteria-350k
+  - 03-hysteria-193k
+  - 04-vless-199k
+  - 05-http-217k
+  - 06-http-145k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 180
   proxies:
-  - 01-hysteria-764k
-  - 02-hysteria-733k
-  - 03-hysteria-616k
-  - 04-hysteria-612k
-  - 05-vless-508k
-  - 06-http-857k
-  - 07-http-831k
-  - 08-vless-575k
-  - 09-hysteria-533k
-  - 10-hysteria-532k
+  - 01-hysteria-600k
+  - 02-hysteria-350k
+  - 03-hysteria-193k
+  - 04-vless-199k
+  - 05-http-217k
+  - 06-http-145k
   tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-764k
-  - 02-hysteria-733k
-  - 03-hysteria-616k
-  - 04-hysteria-612k
-  - 05-vless-508k
-  - 06-http-857k
-  - 07-http-831k
-  - 08-vless-575k
-  - 09-hysteria-533k
-  - 10-hysteria-532k
+  - 01-hysteria-600k
+  - 02-hysteria-350k
+  - 03-hysteria-193k
+  - 04-vless-199k
+  - 05-http-217k
+  - 06-http-145k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
