@@ -31,25 +31,226 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- server: starling.antiviruses.cc
-  port: 443
-  type: vless
-  uuid: 9079c417-1540-4e4f-b405-e63aa4df7842
+- port: 443
+  server: fan.240104.xyz
+  skip-cert-verify: true
   tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JAnDjHKuc2biWdqqXD9nPtARVsR2oJ8DgqpTljhcfUM
-    short-id: 5483a67ef2a63f1a
-  servername: starling.antiviruses.cc
-  client-fingerprint: firefox
-  network: tcp
+  type: http
   udp: true
-  name: 01-vless-433k
+  name: 01-http-1k
+- cipher: chacha20-ietf-poly1305
+  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+  port: 443
+  server: a-3f5364904830.cuivert.ir
+  type: ss
+  udp: true
+  name: 02-ss-1k
+- type: vless
+  network: http
+  server: grs3.camellora1.ir
+  port: 80
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: false
+  udp: true
+  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: 03-vless-1k
+- port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 04-http-1k
+- port: 9002
+  server: 138.199.35.205
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 05-http-1k
+- port: 9002
+  server: 138.199.35.218
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 06-http-1k
+- port: 443
+  server: 213.109.163.119
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 07-http-1k
+- alpn:
+  - h3
+  client-fingerprint: chrome
+  network: xhttp
+  port: 443
+  server: 18.239.83.73
+  servername: uk.marzex-special.sbs
+  tls: true
+  type: vless
+  udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
+  xhttp-opts:
+    host: uk.marzex-special.sbs
+    mode: packet-up
+    path: /
+  xudp: true
+  name: 08-vless-1k
+- port: 443
+  server: 5.255.118.82
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 09-http-1k
+- type: vless
+  network: xhttp
+  server: 84.21.189.167
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  servername: de3.relaysurf.icu
+  tls: true
+  udp: true
+  client-fingerprint: chrome
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  name: 10-vless-1k
+- port: 443
+  server: 193.233.75.115
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 11-http-1k
+- port: 9002
+  server: 138.199.35.210
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 12-http-1k
+- port: 9002
+  server: 138.199.35.209
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 13-http-1k
+- port: 9002
+  server: 138.199.35.216
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 14-http-1k
+- port: 9002
+  server: 138.199.35.204
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 15-http-1k
+- port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 16-http-1k
+- port: 9002
+  server: 138.199.35.220
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 17-http-1k
+- port: 9002
+  server: 138.199.35.212
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 18-http-1k
+- port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 19-http-1k
+- port: 9002
+  server: 138.199.35.207
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 20-http-1k
+- port: 9002
+  server: 138.199.35.206
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 21-http-1k
+- port: 9002
+  server: 138.199.35.214
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 22-http-1k
+- port: 9002
+  server: 138.199.35.208
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 23-http-1k
+- port: 9002
+  server: 138.199.35.201
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 24-http-1k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-vless-433k
+  - 01-http-1k
+  - 02-ss-1k
+  - 03-vless-1k
+  - 04-http-1k
+  - 05-http-1k
+  - 06-http-1k
+  - 07-http-1k
+  - 08-vless-1k
+  - 09-http-1k
+  - 10-vless-1k
+  - 11-http-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-http-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
+  - 21-http-1k
+  - 22-http-1k
+  - 23-http-1k
+  - 24-http-1k
   - Fastest
   - Auto
   - LB
@@ -58,20 +259,89 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-vless-433k
+  - 01-http-1k
+  - 02-ss-1k
+  - 03-vless-1k
+  - 04-http-1k
+  - 05-http-1k
+  - 06-http-1k
+  - 07-http-1k
+  - 08-vless-1k
+  - 09-http-1k
+  - 10-vless-1k
+  - 11-http-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-http-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
+  - 21-http-1k
+  - 22-http-1k
+  - 23-http-1k
+  - 24-http-1k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 180
   proxies:
-  - 01-vless-433k
+  - 01-http-1k
+  - 02-ss-1k
+  - 03-vless-1k
+  - 04-http-1k
+  - 05-http-1k
+  - 06-http-1k
+  - 07-http-1k
+  - 08-vless-1k
+  - 09-http-1k
+  - 10-vless-1k
+  - 11-http-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-http-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
+  - 21-http-1k
+  - 22-http-1k
+  - 23-http-1k
+  - 24-http-1k
   tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-vless-433k
+  - 01-http-1k
+  - 02-ss-1k
+  - 03-vless-1k
+  - 04-http-1k
+  - 05-http-1k
+  - 06-http-1k
+  - 07-http-1k
+  - 08-vless-1k
+  - 09-http-1k
+  - 10-vless-1k
+  - 11-http-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-http-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
+  - 21-http-1k
+  - 22-http-1k
+  - 23-http-1k
+  - 24-http-1k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
