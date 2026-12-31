@@ -31,82 +31,41 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  port: 24667
-  protocol: udp
-  server: 62.210.70.191
-  skip-cert-verify: true
-  type: hysteria
+- server: starling.antiviruses.cc
+  port: 443
+  type: vless
+  uuid: 9079c417-1540-4e4f-b405-e63aa4df7842
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JAnDjHKuc2biWdqqXD9nPtARVsR2oJ8DgqpTljhcfUM
+    short-id: 5483a67ef2a63f1a
+  servername: starling.antiviruses.cc
+  client-fingerprint: firefox
+  network: tcp
   udp: true
-  up: 11
-  name: 01-hysteria-600k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  port: 35678
-  protocol: udp
-  server: 204.202.24.21
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 20
-  name: 02-hysteria-350k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  port: 33221
-  protocol: udp
-  server: 62.210.70.191
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  name: 03-hysteria-193k
-- type: vless
-  network: http
-  server: grs3.camellora1.ir
-  port: 80
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-  tls: false
-  udp: true
-  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  http-opts:
-    headers:
-      Host:
-      - tgju.org
-    method: GET
-    path:
-    - /api/v1/stream
-  name: 04-vless-199k
+  name: 01-vless-115k
 - port: 443
-  server: 5.255.118.82
+  server: 172.64.69.89
   skip-cert-verify: true
   tls: true
   type: http
-  name: 05-http-217k
+  udp: true
+  name: 02-http-105k
 - port: 443
-  server: 45.33.55.200
+  server: 172.64.68.89
   skip-cert-verify: true
   tls: true
   type: http
-  name: 06-http-145k
+  udp: true
+  name: 03-http-24k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-600k
-  - 02-hysteria-350k
-  - 03-hysteria-193k
-  - 04-vless-199k
-  - 05-http-217k
-  - 06-http-145k
+  - 01-vless-115k
+  - 02-http-105k
+  - 03-http-24k
   - Fastest
   - Auto
   - LB
@@ -115,35 +74,26 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-600k
-  - 02-hysteria-350k
-  - 03-hysteria-193k
-  - 04-vless-199k
-  - 05-http-217k
-  - 06-http-145k
+  - 01-vless-115k
+  - 02-http-105k
+  - 03-http-24k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 180
   proxies:
-  - 01-hysteria-600k
-  - 02-hysteria-350k
-  - 03-hysteria-193k
-  - 04-vless-199k
-  - 05-http-217k
-  - 06-http-145k
+  - 01-vless-115k
+  - 02-http-105k
+  - 03-http-24k
   tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-600k
-  - 02-hysteria-350k
-  - 03-hysteria-193k
-  - 04-vless-199k
-  - 05-http-217k
-  - 06-http-145k
+  - 01-vless-115k
+  - 02-http-105k
+  - 03-http-24k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
