@@ -31,32 +31,52 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  port: 25671
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  type: hysteria
+- type: vless
+  network: http
+  server: grs3.camellora1.ir
+  port: 80
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: false
   udp: true
-  up: 11
-  name: 01-hysteria-611k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  port: 25672
-  protocol: udp
-  server: 137.175.82.43
-  skip-cert-verify: true
-  type: hysteria
+  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: 01-vless-301k
+- type: vless
+  network: http
+  server: grs2.camellora1.ir
+  port: 80
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: false
   udp: true
-  up: 11
-  name: 02-hysteria-500k
+  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: 02-vless-260k
+- server: sg-sg-003.superfast-vpn.com
+  port: 443
+  type: vless
+  uuid: 8673eeae-6eb2-4161-bc64-eae476d74990
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: _Vh-CYHiog3kK0YFRlSAn3pqbZxzT2UMaEfdpzafhHY
+    short-id: 2a51b55c
+  servername: www.googletagmanager.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  name: 03-vless-19k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -69,75 +89,26 @@ proxies:
   type: hysteria
   udp: true
   up: 20
-  name: 03-hysteria-421k
-- server: 144.31.150.14
-  port: 443
-  type: vless
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-  servername: fi-outgress.cdn.msemse.ru
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  name: 04-vless-229k
-- port: 443
-  server: 5.255.118.82
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: 05-http-252k
-- port: 443
-  server: fan.240104.xyz
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 06-http-200k
-- port: 443
-  server: 193.233.75.115
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 07-http-147k
-- server: 192.238.239.218
-  port: 8444
-  type: anytls
-  password: 36a06b00fd6590f1
-  udp: true
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  name: 08-anytls-101k
-- server: 79.127.134.243
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  name: 09-ss-74k
+  name: 04-hysteria-19k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
-  down: 50
-  port: 25673
+  down: 55
+  port: 25671
   protocol: udp
   server: 137.175.82.41
   skip-cert-verify: true
   type: hysteria
   udp: true
-  up: 10
-  name: 10-hysteria-361k
+  up: 11
+  name: 05-hysteria-19k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   down: '55'
   password: dongtaiwang.com
-  port: 45678
+  port: 25672
   server: 137.175.82.41
   servername: bing.com
   skip-cert-verify: true
@@ -146,22 +117,68 @@ proxies:
   type: hysteria
   up: '11'
   x-toolall-mihomo: true
-  name: 11-hysteria-342k
+  name: 06-hysteria-19k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 20
+  port: 25674
+  protocol: udp
+  server: 38.174.184.195
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 20
+  name: 07-hysteria-19k
+- port: 9002
+  server: 193.176.84.36
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 08-http-21k
+- port: 443
+  server: fan.587475.xyz
+  sni: fan.587475.xyz
+  tls: true
+  type: http
+  name: 09-http-19k
+- port: 443
+  server: fan.240104.xyz
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 10-http-19k
+- server: 137.175.82.44
+  port: 25673
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  name: 11-hysteria-19k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-611k
-  - 02-hysteria-500k
-  - 03-hysteria-421k
-  - 04-vless-229k
-  - 05-http-252k
-  - 06-http-200k
-  - 07-http-147k
-  - 08-anytls-101k
-  - 09-ss-74k
-  - 10-hysteria-361k
-  - 11-hysteria-342k
+  - 01-vless-301k
+  - 02-vless-260k
+  - 03-vless-19k
+  - 04-hysteria-19k
+  - 05-hysteria-19k
+  - 06-hysteria-19k
+  - 07-hysteria-19k
+  - 08-http-21k
+  - 09-http-19k
+  - 10-http-19k
+  - 11-hysteria-19k
   - Fastest
   - Auto
   - LB
@@ -170,50 +187,50 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-611k
-  - 02-hysteria-500k
-  - 03-hysteria-421k
-  - 04-vless-229k
-  - 05-http-252k
-  - 06-http-200k
-  - 07-http-147k
-  - 08-anytls-101k
-  - 09-ss-74k
-  - 10-hysteria-361k
-  - 11-hysteria-342k
+  - 01-vless-301k
+  - 02-vless-260k
+  - 03-vless-19k
+  - 04-hysteria-19k
+  - 05-hysteria-19k
+  - 06-hysteria-19k
+  - 07-hysteria-19k
+  - 08-http-21k
+  - 09-http-19k
+  - 10-http-19k
+  - 11-hysteria-19k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 180
   proxies:
-  - 01-hysteria-611k
-  - 02-hysteria-500k
-  - 03-hysteria-421k
-  - 04-vless-229k
-  - 05-http-252k
-  - 06-http-200k
-  - 07-http-147k
-  - 08-anytls-101k
-  - 09-ss-74k
-  - 10-hysteria-361k
-  - 11-hysteria-342k
+  - 01-vless-301k
+  - 02-vless-260k
+  - 03-vless-19k
+  - 04-hysteria-19k
+  - 05-hysteria-19k
+  - 06-hysteria-19k
+  - 07-hysteria-19k
+  - 08-http-21k
+  - 09-http-19k
+  - 10-http-19k
+  - 11-hysteria-19k
   tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-611k
-  - 02-hysteria-500k
-  - 03-hysteria-421k
-  - 04-vless-229k
-  - 05-http-252k
-  - 06-http-200k
-  - 07-http-147k
-  - 08-anytls-101k
-  - 09-ss-74k
-  - 10-hysteria-361k
-  - 11-hysteria-342k
+  - 01-vless-301k
+  - 02-vless-260k
+  - 03-vless-19k
+  - 04-hysteria-19k
+  - 05-hysteria-19k
+  - 06-hysteria-19k
+  - 07-hysteria-19k
+  - 08-http-21k
+  - 09-http-19k
+  - 10-http-19k
+  - 11-hysteria-19k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
