@@ -31,33 +31,100 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.21
-  servername: www.bing.com
+- password: 36a06b00fd6590f1
+  port: 8444
+  server: 192.238.239.218
   skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
-  name: 01-hysteria-819k
+  sni: www.microsoft.com
+  type: anytls
+  udp: true
+  client-fingerprint: chrome
+  name: 01-anytls-1229k
 - type: hysteria2
   server: 161.153.68.98
   port: 443
   password: fH6IxeL9xPgOhIIm3gddeY6
   sni: amd2.linqingyun.org
-  name: 02-hysteria2-596k
+  name: 02-hysteria2-865k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 20
+  port: 20022
+  protocol: udp
+  server: 38.174.184.194
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 20
+  name: 03-hysteria-790k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 20
+  port: 25674
+  protocol: udp
+  server: 38.174.184.195
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 20
+  name: 04-hysteria-741k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 50
+  port: 25673
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 10
+  name: 05-hysteria-740k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  port: 25673
+  protocol: udp
+  server: 137.175.82.44
+  skip-cert-verify: true
+  type: hysteria
+  udp: true
+  up: 11
+  name: 06-hysteria-646k
+- server: 82.41.162.99
+  port: 443
+  type: vless
+  uuid: 8bb9eb74-b75c-42a5-8679-eec47e8169ec
+  tls: true
+  reality-opts:
+    public-key: ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM
+    short-id: 466cbc3ae8aac71c
+  servername: 19636dx.pl15.hollins.pics
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /b8781628721c
+    host: 19636dx.pl15.hollins.pics
+  udp: true
+  name: 07-vless-434k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-819k
-  - 02-hysteria2-596k
+  - 01-anytls-1229k
+  - 02-hysteria2-865k
+  - 03-hysteria-790k
+  - 04-hysteria-741k
+  - 05-hysteria-740k
+  - 06-hysteria-646k
+  - 07-vless-434k
   - Fastest
   - Auto
   - LB
@@ -66,23 +133,38 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-819k
-  - 02-hysteria2-596k
+  - 01-anytls-1229k
+  - 02-hysteria2-865k
+  - 03-hysteria-790k
+  - 04-hysteria-741k
+  - 05-hysteria-740k
+  - 06-hysteria-646k
+  - 07-vless-434k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 180
   proxies:
-  - 01-hysteria-819k
-  - 02-hysteria2-596k
+  - 01-anytls-1229k
+  - 02-hysteria2-865k
+  - 03-hysteria-790k
+  - 04-hysteria-741k
+  - 05-hysteria-740k
+  - 06-hysteria-646k
+  - 07-vless-434k
   tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-819k
-  - 02-hysteria2-596k
+  - 01-anytls-1229k
+  - 02-hysteria2-865k
+  - 03-hysteria-790k
+  - 04-hysteria-741k
+  - 05-hysteria-740k
+  - 06-hysteria-646k
+  - 07-vless-434k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
