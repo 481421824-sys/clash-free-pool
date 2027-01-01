@@ -45,74 +45,19 @@ proxies:
   type: hysteria
   up: '20'
   x-toolall-mihomo: true
-  name: 01-hysteria-823k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 50
-  port: 25673
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 10
-  name: 02-hysteria-665k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  port: 25673
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 11
-  name: 03-hysteria-622k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  port: 20022
-  protocol: udp
-  server: 38.174.184.194
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 20
-  name: 04-hysteria-439k
-- password: 36a06b00fd6590f1
-  port: 8444
-  server: 192.238.239.218
-  skip-cert-verify: true
-  sni: www.microsoft.com
-  type: anytls
-  udp: true
-  client-fingerprint: chrome
-  name: 05-anytls-127k
-- client-fingerprint: chrome
-  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
+  name: 01-hysteria-819k
+- type: hysteria2
+  server: 161.153.68.98
   port: 443
-  server: 216.167.38.175
-  skip-cert-verify: false
-  sni: 216-167-38-175.sslip.io
-  type: trojan
-  udp: true
-  name: 06-trojan-92k
+  password: fH6IxeL9xPgOhIIm3gddeY6
+  sni: amd2.linqingyun.org
+  name: 02-hysteria2-596k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-hysteria-823k
-  - 02-hysteria-665k
-  - 03-hysteria-622k
-  - 04-hysteria-439k
-  - 05-anytls-127k
-  - 06-trojan-92k
+  - 01-hysteria-819k
+  - 02-hysteria2-596k
   - Fastest
   - Auto
   - LB
@@ -121,35 +66,23 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-hysteria-823k
-  - 02-hysteria-665k
-  - 03-hysteria-622k
-  - 04-hysteria-439k
-  - 05-anytls-127k
-  - 06-trojan-92k
+  - 01-hysteria-819k
+  - 02-hysteria2-596k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 180
   proxies:
-  - 01-hysteria-823k
-  - 02-hysteria-665k
-  - 03-hysteria-622k
-  - 04-hysteria-439k
-  - 05-anytls-127k
-  - 06-trojan-92k
+  - 01-hysteria-819k
+  - 02-hysteria2-596k
   tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-hysteria-823k
-  - 02-hysteria-665k
-  - 03-hysteria-622k
-  - 04-hysteria-439k
-  - 05-anytls-127k
-  - 06-trojan-92k
+  - 01-hysteria-819k
+  - 02-hysteria2-596k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
