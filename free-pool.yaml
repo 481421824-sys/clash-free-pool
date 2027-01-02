@@ -39,49 +39,38 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
   client-fingerprint: chrome
-  name: 01-anytls-1344k
-- server: 141.0.187.113
-  port: 8443
-  type: hysteria2
-  password: 62850eab-7d07-4bba-a589-59a2007d67c9
-  auth: 62850eab-7d07-4bba-a589-59a2007d67c9
-  sni: speedtestmark.com
+  name: 01-anytls-4223k
+- password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
   skip-cert-verify: true
-  name: 02-hysteria2-865k
-- server: 168.110.45.7
-  port: 8444
-  type: anytls
-  password: d97d007d55ba3d5ce8184c626c036550
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: 02-http-1837k
+- server: 137.175.82.41
+  port: 25671
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
   udp: true
-  sni: www.bing.com
+  name: 03-hysteria-1030k
+- server: 23.185.224.94
+  port: 2053
+  type: anytls
+  password: duOSNJWobdaVe47lJQVpw4
+  udp: true
+  sni: 23-185-224-94.sslip.io
   skip-cert-verify: true
   client-fingerprint: chrome
-  name: 03-anytls-861k
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  port: 24667
-  server: 62.210.70.191
-  skip-cert-verify: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-  name: 04-hysteria-502k
-- server: 185.222.203.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-  name: 05-vless-197k
+  name: 04-anytls-1071k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -94,7 +83,7 @@ proxies:
   type: hysteria
   udp: true
   up: 10
-  name: 06-hysteria-169k
+  name: 05-hysteria-970k
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -107,21 +96,29 @@ proxies:
   type: hysteria
   udp: true
   up: 11
-  name: 07-hysteria-161k
-- server: 141.0.187.113
-  port: 443
-  type: vless
-  uuid: 04ba63b1-be37-4feb-b7b4-d1cba7b94e15
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: tmzm3LLGT2PtgDh-mUrJxVSaUKWOHsFLR66U1I8DDEM
-    short-id: 1cc933544e5a3344
-  servername: auth.wetkiss.ru
-  client-fingerprint: firefox
-  network: tcp
+  name: 06-hysteria-786k
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 20
+  port: 25674
+  protocol: udp
+  server: 38.174.184.195
+  skip-cert-verify: true
+  type: hysteria
   udp: true
-  name: 08-vless-39k
+  up: 20
+  name: 07-hysteria-668k
+- server: 168.110.45.7
+  port: 8444
+  type: anytls
+  password: d97d007d55ba3d5ce8184c626c036550
+  udp: true
+  sni: www.bing.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  name: 08-anytls-555k
 - server: 144.31.173.195
   port: 8443
   type: vless
@@ -135,21 +132,56 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-  name: 09-vless-19k
-- server: 144.31.173.85
-  port: 8443
-  type: vless
-  uuid: 62850eab-7d07-4bba-a589-59a2007d67c9
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: f28145401b4f633a
-  servername: ligastavok.ru
-  client-fingerprint: chrome
-  network: tcp
+  name: 09-vless-295k
+- alpn:
+  - ''
+  alterId: 0
+  cipher: auto
+  port: 443
+  server: 154.217.247.22
+  skip-cert-verify: true
+  tls: false
+  type: vmess
   udp: true
-  name: 10-vless-19k
+  uuid: 4c4e7fd7-491a-446f-9c82-8ac4c1c74693
+  name: 10-vmess-29k
+- client-fingerprint: firefox
+  network: tcp
+  port: 443
+  server: 153.70.230.18
+  servername: media11139cff.juivert.ir
+  tls: true
+  type: vless
+  udp: true
+  uuid: ad2a3c5f-689a-437a-beae-768e96757c3f
+  xudp: true
+  name: 11-vless-1k
+- port: 9002
+  server: 138.199.35.202
+  skip-cert-verify: true
+  sni: 138.199.35.202
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+  name: 12-http-1k
+- port: 9002
+  server: 138.199.35.203
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 13-http-1k
+- port: 9002
+  server: 138.199.35.199
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+  name: 14-http-1k
 - server: 141.0.187.119
   port: 443
   type: vless
@@ -163,148 +195,98 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-  name: 11-vless-19k
-- server: 89.105.212.7
-  port: 443
-  type: vless
-  uuid: f05abbe5-07a0-423b-b80f-a68bafda56e0
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA
-    short-id: d27809ab7c93561d
-  servername: metrics.wetkiss.ru
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  name: 12-vless-19k
-- server: 163.172.117.163
-  port: 36699
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 13-hysteria-19k
-- port: 9002
-  server: 138.199.35.201
+  name: 15-vless-1k
+- port: 443
+  server: 213.109.163.119
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 14-http-19k
+  name: 16-http-1k
 - port: 9002
-  server: 138.199.35.215
+  server: 138.199.35.216
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 15-http-19k
+  name: 17-http-1k
+- port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 18-http-1k
+- port: 9002
+  server: 138.199.35.197
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 19-http-1k
 - port: 9002
   server: 138.199.35.207
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 16-http-19k
-- port: 443
-  server: 193.233.75.115
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: 17-http-19k
+  name: 20-http-1k
 - port: 9002
-  server: 193.176.84.26
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 18-http-19k
-- password: e4b72b531a2d10900519
-  port: 443
-  server: 162.243.146.243
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: testuser1
-  name: 19-http-19k
-- server: 95.173.217.120
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  client-fingerprint: chrome
-  name: 20-vmess-3k
-- port: 9002
-  server: 193.176.84.24
+  server: 138.199.35.217
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   name: 21-http-1k
 - port: 9002
-  server: 193.176.84.37
+  server: 138.199.35.208
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   name: 22-http-1k
 - port: 9002
-  server: 84.17.47.125
+  server: 138.199.35.205
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   name: 23-http-1k
-- server: 132.243.65.220
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+- port: 9002
+  server: 138.199.35.196
+  skip-cert-verify: true
   tls: true
-  servername: ee3.relayhub.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
+  type: http
   udp: true
-  name: 24-vless-1k
+  name: 24-http-1k
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - 01-anytls-1344k
-  - 02-hysteria2-865k
-  - 03-anytls-861k
-  - 04-hysteria-502k
-  - 05-vless-197k
-  - 06-hysteria-169k
-  - 07-hysteria-161k
-  - 08-vless-39k
-  - 09-vless-19k
-  - 10-vless-19k
-  - 11-vless-19k
-  - 12-vless-19k
-  - 13-hysteria-19k
-  - 14-http-19k
-  - 15-http-19k
-  - 16-http-19k
-  - 17-http-19k
-  - 18-http-19k
-  - 19-http-19k
-  - 20-vmess-3k
+  - 01-anytls-4223k
+  - 02-http-1837k
+  - 03-hysteria-1030k
+  - 04-anytls-1071k
+  - 05-hysteria-970k
+  - 06-hysteria-786k
+  - 07-hysteria-668k
+  - 08-anytls-555k
+  - 09-vless-295k
+  - 10-vmess-29k
+  - 11-vless-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-vless-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
   - 21-http-1k
   - 22-http-1k
   - 23-http-1k
-  - 24-vless-1k
+  - 24-http-1k
   - Fastest
   - Auto
   - LB
@@ -313,89 +295,89 @@ proxy-groups:
   url: https://www.google.com/generate_204
   interval: 120
   proxies:
-  - 01-anytls-1344k
-  - 02-hysteria2-865k
-  - 03-anytls-861k
-  - 04-hysteria-502k
-  - 05-vless-197k
-  - 06-hysteria-169k
-  - 07-hysteria-161k
-  - 08-vless-39k
-  - 09-vless-19k
-  - 10-vless-19k
-  - 11-vless-19k
-  - 12-vless-19k
-  - 13-hysteria-19k
-  - 14-http-19k
-  - 15-http-19k
-  - 16-http-19k
-  - 17-http-19k
-  - 18-http-19k
-  - 19-http-19k
-  - 20-vmess-3k
+  - 01-anytls-4223k
+  - 02-http-1837k
+  - 03-hysteria-1030k
+  - 04-anytls-1071k
+  - 05-hysteria-970k
+  - 06-hysteria-786k
+  - 07-hysteria-668k
+  - 08-anytls-555k
+  - 09-vless-295k
+  - 10-vmess-29k
+  - 11-vless-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-vless-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
   - 21-http-1k
   - 22-http-1k
   - 23-http-1k
-  - 24-vless-1k
+  - 24-http-1k
 - name: Auto
   type: url-test
   url: https://www.google.com/generate_204
   interval: 180
   proxies:
-  - 01-anytls-1344k
-  - 02-hysteria2-865k
-  - 03-anytls-861k
-  - 04-hysteria-502k
-  - 05-vless-197k
-  - 06-hysteria-169k
-  - 07-hysteria-161k
-  - 08-vless-39k
-  - 09-vless-19k
-  - 10-vless-19k
-  - 11-vless-19k
-  - 12-vless-19k
-  - 13-hysteria-19k
-  - 14-http-19k
-  - 15-http-19k
-  - 16-http-19k
-  - 17-http-19k
-  - 18-http-19k
-  - 19-http-19k
-  - 20-vmess-3k
+  - 01-anytls-4223k
+  - 02-http-1837k
+  - 03-hysteria-1030k
+  - 04-anytls-1071k
+  - 05-hysteria-970k
+  - 06-hysteria-786k
+  - 07-hysteria-668k
+  - 08-anytls-555k
+  - 09-vless-295k
+  - 10-vmess-29k
+  - 11-vless-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-vless-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
   - 21-http-1k
   - 22-http-1k
   - 23-http-1k
-  - 24-vless-1k
+  - 24-http-1k
   tolerance: 80
 - name: LB
   type: load-balance
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 01-anytls-1344k
-  - 02-hysteria2-865k
-  - 03-anytls-861k
-  - 04-hysteria-502k
-  - 05-vless-197k
-  - 06-hysteria-169k
-  - 07-hysteria-161k
-  - 08-vless-39k
-  - 09-vless-19k
-  - 10-vless-19k
-  - 11-vless-19k
-  - 12-vless-19k
-  - 13-hysteria-19k
-  - 14-http-19k
-  - 15-http-19k
-  - 16-http-19k
-  - 17-http-19k
-  - 18-http-19k
-  - 19-http-19k
-  - 20-vmess-3k
+  - 01-anytls-4223k
+  - 02-http-1837k
+  - 03-hysteria-1030k
+  - 04-anytls-1071k
+  - 05-hysteria-970k
+  - 06-hysteria-786k
+  - 07-hysteria-668k
+  - 08-anytls-555k
+  - 09-vless-295k
+  - 10-vmess-29k
+  - 11-vless-1k
+  - 12-http-1k
+  - 13-http-1k
+  - 14-http-1k
+  - 15-vless-1k
+  - 16-http-1k
+  - 17-http-1k
+  - 18-http-1k
+  - 19-http-1k
+  - 20-http-1k
   - 21-http-1k
   - 22-http-1k
   - 23-http-1k
-  - 24-vless-1k
+  - 24-http-1k
   strategy: round-robin
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
